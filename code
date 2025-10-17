@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Worldwide - Travel Agency</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte padrão Inter (Tailwind default) */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Cor de fundo externa vibrante */
+        body {
+            background-color: #fbbf24; /* Cor amarela/laranja do fundo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Estilo para o contêiner principal com borda arredondada e sombra */
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            background-color: white;
+            border-radius: 40px; /* Borda arredondada grande */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden; /* Garante que o conteúdo não vaze */
+            position: relative;
+            padding-top: 20px; /* Espaço para o header */
+            padding-bottom: 0;
+        }
+
+        /* Estilo para a navegação em formato "pill" */
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 9999px; /* Arredondado total */
+            font-weight: 500;
+            color: #6B7280; /* Cinza do texto */
+        }
+
+        .nav-link.active {
+            background-color: #FF7F50; /* Laranja forte de destaque */
+            color: white;
+        }
+
+        /* Otimização visual para o painel direito (imagem) */
+        .hero-right-panel {
+            background-color: #fcd34d; /* Amarelo da seção da imagem */
+            border-top-left-radius: 40px; /* Arredondado no canto superior esquerdo */
+            border-bottom-left-radius: 40px;
+            /* No desktop, o painel se estende ligeiramente para fora do contêiner */
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 50%;
+            max-height: 700px; /* Limite a altura no desktop */
+        }
+
+        /* Ajuste do layout para mobile */
+        @media (max-width: 767px) {
+            .main-container {
+                border-radius: 24px;
+                padding-top: 10px;
+            }
+            .hero-right-panel {
+                position: relative;
+                width: 100%;
+                height: 350px;
+                margin-top: 20px;
+                border-radius: 24px;
+                border-top-left-radius: 0;
+                border-bottom-right-radius: 24px;
+            }
+        }
+
+        /* Estilos para a seção de promoções com sobreposição */
+        .promo-section {
+            z-index: 10;
+            position: relative;
+            /* Ajuste para sobrepor o conteúdo superior no desktop */
+            margin-top: -60px;
+        }
+
+        .promo-card {
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        /* Primeiro card de promoção (20% OFF) */
+        .promo-card-left {
+            background-color: #FF7F50; /* Laranja forte */
+            color: white;
+            /* Garante que o card de 20% OFF seja maior no mobile */
+            min-height: 200px;
+        }
+
+        /* Desktop: Hero Grid e sobreposição de promoções */
+        @media (min-width: 768px) {
+            .hero-container {
+                display: flex;
+                flex-direction: row;
+                min-height: 550px; /* Altura mínima para o layout */
+            }
+            .hero-left-content {
+                width: 50%;
+                padding-right: 2rem;
+                z-index: 20; /* Para ficar por cima do painel amarelo */
+            }
+            .promo-section {
+                /* Sobrepõe mais no desktop */
+                margin-top: -120px;
+            }
+            .hero-right-panel {
+                border-top-left-radius: 0; /* Remove o arredondado no canto do container */
+                border-bottom-left-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-amber-400">
+
+    <div class="main-container">
+
+        <!-- HEADER E NAVEGAÇÃO -->
+        <header class="flex justify-between items-center px-8 md:px-12 py-4">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <span class="text-xl font-bold text-gray-800 tracking-wide">TRAVEL</span>
+                <span class="text-xl font-serif italic text-orange-600 font-extrabold">Logo</span>
+            </div>
+
+            <!-- Navegação Principal (Desktop) -->
+            <!-- Os links de navegação agora redirecionam para instagram.com -->
+            <nav class="hidden md:flex space-x-1">
+                <a href="https://www.instagram.com" class="nav-link active" target="_blank" data-nav="home">HOME</a>
+                <a href="https://www.instagram.com" class="nav-link" target="_blank" data-nav="about">ABOUT US</a>
+                <a href="https://www.instagram.com" class="nav-link" target="_blank" data-nav="booking">BOOKING</a>
+                <a href="https://www.instagram.com" class="nav-link" target="_blank" data-nav="contact">CONTACT US</a>
+            </nav>
+
+            <!-- Menu Hamburguer (Mobile) - Apenas para demonstração visual -->
+            <button id="menu-button" class="md:hidden text-gray-800 p-2 rounded-full hover:bg-gray-100 transition duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- SEÇÃO HERO PRINCIPAL -->
+        <main class="hero-container px-8 md:px-12 pt-8 pb-12 md:pb-24 overflow-hidden">
+
+            <!-- Painel Esquerdo (Conteúdo Textual) -->
+            <section class="hero-left-content flex flex-col justify-center">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight mb-6">
+                    DISCOVER <br class="hidden md:block"> WORLDWIDE
+                </h1>
+
+                <p class="text-gray-600 mb-8 max-w-lg">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo.
+                </p>
+
+                <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                    <!-- Botões de Ação Principal. O redirecionamento é feito via JavaScript. -->
+                    <button id="btn-explore" class="px-6 py-3 bg-orange-600 text-white font-semibold rounded-xl hover:bg-orange-700 transition duration-300 shadow-lg shadow-orange-300/50">
+                        EXPLORE
+                    </button>
+                    <button id="btn-book-now-main" class="px-6 py-3 bg-white border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition duration-300">
+                        BOOK NOW
+                    </button>
+                </div>
+            </section>
+
+            <!-- Painel Direito (Imagem e Gráfico) -->
+            <div class="hero-right-panel flex justify-center items-center p-8 relative">
+                <!-- Imagem Principal: Usando o vetor de design de página de destino de venda de viagens fornecido. -->
+                <img src="https://img.freepik.com/vetores-gratis/design-da-pagina-de-destino-da-venda-de-viagens_52683-46355.jpg?semt=ais_hybrid&w=740&q=80"
+                     alt="Design de página de destino de venda de viagens com ilustração vetorial."
+                     class="w-full h-full object-contain md:w-auto md:h-auto"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x400/fcd34d/333?text=Erro+ao+Carregar+Imagem';"
+                >
+            </div>
+        </main>
+
+        <!-- SEÇÃO DE PROMOÇÕES (Com sobreposição) -->
+        <section class="promo-section grid grid-cols-1 md:grid-cols-4 gap-4 px-8 md:px-12 pb-12">
+
+            <!-- Card 1: 20% OFF (Laranja de destaque) -->
+            <div class="promo-card promo-card-left flex flex-col justify-between p-6">
+                <div>
+                    <span class="text-6xl font-extrabold tracking-tighter">20%</span>
+                    <span class="text-2xl font-bold ml-1">OFF</span>
+                </div>
+                <div class="mt-4">
+                    <p class="text-sm opacity-90 mb-2">Enter Voucher Code</p>
+                    <p class="text-lg font-bold tracking-wider">Travelsale12</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Asian -->
+            <div class="promo-card bg-gray-50 flex flex-col justify-between">
+                <h3 class="text-xl font-bold text-gray-800">Asian</h3>
+                <p class="text-gray-500 text-sm mt-2 mb-4">Sed diam nonumy eirmod tempor invidunt ut labore et dolore magna.</p>
+                <!-- Redireciona via href -->
+                <a href="https://www.instagram.com" class="text-orange-600 font-semibold text-sm flex items-center group read-more-link" target="_blank" data-region="asian">
+                    Read More
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Card 3: Europe -->
+            <div class="promo-card bg-gray-50 flex flex-col justify-between">
+                <h3 class="text-xl font-bold text-gray-800">Europe</h3>
+                <p class="text-gray-500 text-sm mt-2 mb-4">Sed diam nonumy eirmod tempor invidunt ut labore et dolore magna.</p>
+                <!-- Redireciona via href -->
+                <a href="https://www.instagram.com" class="text-orange-600 font-semibold text-sm flex items-center group read-more-link" target="_blank" data-region="europe">
+                    Read More
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Card 4: Book Now (Com ícone) -->
+            <div class="promo-card bg-gray-50 flex flex-col justify-between">
+                <h3 class="text-xl font-bold text-gray-800">BOOK NOW</h3>
+                <p class="text-gray-500 text-sm mt-2 mb-4">Sed diam nonumy eirmod tempor invidunt ut labore et dolore magna.</p>
+                <!-- Botão de Ação Circular. O redirecionamento é feito via JavaScript. -->
+                <button id="btn-book-now-promo" class="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center self-end hover:bg-orange-700 transition duration-300 shadow-lg shadow-orange-300/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT PARA INTERATIVIDADE -->
+    <script>
+        const REDIRECT_URL = 'https://www.instagram.com';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Botões Principais (EXPLORE, BOOK NOW principal, BOOK NOW circular)
+            const buttonsToRedirect = [
+                document.getElementById('btn-explore'),
+                document.getElementById('btn-book-now-main'),
+                document.getElementById('btn-book-now-promo')
+            ];
+
+            buttonsToRedirect.forEach(button => {
+                if (button) {
+                    button.addEventListener('click', () => {
+                        // Redireciona para o Instagram ao clicar no botão
+                        window.open(REDIRECT_URL, '_blank');
+                    });
+                }
+            });
+            
+            // 2. Botão de Menu (Mobile) - Mantido para indicar o estado de "abertura de menu"
+            const menuButton = document.getElementById('menu-button');
+            if (menuButton) {
+                menuButton.addEventListener('click', () => {
+                    // Mantém a funcionalidade de mensagem para não quebrar a demonstração do componente mobile
+                    console.log('Menu de navegação móvel ativado.');
+                });
+            }
+
+            // NOTA: Links de navegação (nav-link) e "Read More" agora redirecionam
+            //      automaticamente usando o atributo 'href' no HTML.
+        });
+    </script>
+</body>
+</html>
